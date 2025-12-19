@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTE São Bento do Sul - Inovação e Tecnologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Otimização para Mobile */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: none;
+            }
+            .mobile-menu.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 glass top-0 left-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-blue-800 tracking-tight">NTE <span class="text-blue-500">São Bento</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link font-medium">Início</a>
+                    <a href="#servicos" class="nav-link font-medium">Serviços</a>
+                    <a href="#documentos" class="nav-link font-medium">Documentos</a>
+                    <a href="#contato" class="nav-link font-medium text-blue-600">Suporte</a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="p-2 text-slate-600 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu dropdown -->
+        <div id="mobile-menu" class="mobile-menu flex-col bg-white w-full border-t border-slate-100 p-4 space-y-4 shadow-lg md:hidden">
+            <a href="#home" class="block font-medium py-2">Início</a>
+            <a href="#servicos" class="block font-medium py-2">Serviços</a>
+            <a href="#documentos" class="block font-medium py-2">Documentos</a>
+            <a href="#contato" class="block font-medium py-2 text-blue-600">Suporte</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Tecnologia que Transforma <br>a Educação Catarinense
+            </h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-3xl mx-auto">
+                Núcleo de Tecnologia Educacional de São Bento do Sul. Suporte, formação e inovação para a rede estadual de ensino.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#documentos" class="bg-white text-blue-700 px-8 py-4 rounded-full font-bold hover:bg-blue-50 transition-colors shadow-lg">
+                    Acessar Documentos
+                </a>
+                <a href="#contato" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-colors">
+                    Falar com o NTE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid de Serviços/Dashboard -->
+    <section id="servicos" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Acesso Rápido</h2>
+                <div class="w-20 h-1 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-blue-600 text-2xl">
+                        📄
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Documentos Oficiais</h3>
+                    <p class="text-slate-600">Instruções normativas, requerimentos e formulários de suporte técnico.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover cursor-pointer">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-6 text-green-600 text-2xl">
+                        🎓
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Formações e Cursos</h3>
+                    <p class="text-slate-600">Cronograma de capacitações para professores e equipes diretivas.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover cursor-pointer">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6 text-purple-600 text-2xl">
+                        ⚙️
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Suporte Técnico</h3>
+                    <p class="text-slate-600">Abra chamados para manutenção de laboratórios e equipamentos escolares.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentos Section (Otimização de Listagem) -->
+    <section id="documentos" class="py-20 bg-slate-100">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-white rounded-3xl p-8 shadow-xl">
+                <h2 class="text-2xl font-bold mb-8 flex items-center">
+                    <span class="mr-2">📂</span> Arquivos Úteis
+                </h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 hover:bg-slate-50 rounded-xl transition-all border-b border-slate-50">
+                        <div class="flex items-center">
+                            <span class="text-red-500 mr-3">PDF</span>
+                            <span class="font-medium">Formulário de Movimentação de Bens</span>
+                        </div>
+                        <button class="text-blue-500 font-semibold hover:underline">Baixar</button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 hover:bg-slate-50 rounded-xl transition-all border-b border-slate-50">
+                        <div class="flex items-center">
+                            <span class="text-blue-500 mr-3">DOC</span>
+                            <span class="font-medium">Solicitação de Oficina Pedagógica</span>
+                        </div>
+                        <button class="text-blue-500 font-semibold hover:underline">Baixar</button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 hover:bg-slate-50 rounded-xl transition-all">
+                        <div class="flex items-center">
+                            <span class="text-green-500 mr-3">XLS</span>
+                            <span class="font-medium">Inventário de Equipamentos 2024</span>
+                        </div>
+                        <button class="text-blue-500 font-semibold hover:underline">Baixar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé/Contato -->
+    <footer id="contato" class="bg-slate-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-2xl font-bold mb-6">NTE São Bento do Sul</h2>
+                    <p class="text-slate-400 mb-8 max-w-sm">
+                        Vinculado à Secretaria de Estado da Educação de Santa Catarina. Atendimento às escolas da região.
+                    </p>
+                    <div class="space-y-3">
+                        <p class="flex items-center text-slate-300">
+                            <span class="mr-3">📍</span> R. Vigando Kanzler, 120 - São Bento do Sul
+                        </p>
+                        <p class="flex items-center text-slate-300">
+                            <span class="mr-3">📞</span> (47) 3647-0000
+                        </p>
+                        <p class="flex items-center text-slate-300">
+                            <span class="mr-3">✉️</span> ntesaobento@sed.sc.gov.br
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800 p-8 rounded-2xl">
+                    <h3 class="text-lg font-semibold mb-4">Envie uma mensagem rápida</h3>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Seu Nome" class="w-full bg-slate-700 border-none rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500">
+                        <textarea placeholder="Como podemos ajudar?" class="w-full bg-slate-700 border-none rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 h-24"></textarea>
+                        <button class="w-full bg-blue-600 py-3 rounded-lg font-bold hover:bg-blue-500 transition-colors">Enviar Solicitação</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                &copy; 2024 NTE São Bento do Sul - SED/SC. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica do Menu Mobile
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
